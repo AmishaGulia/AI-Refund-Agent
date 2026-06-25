@@ -1,0 +1,23 @@
+{
+  "_comment": "Scenario suite for the refund agent. expect_approved/expect_rule assert the deterministic policy engine; message drives the end-to-end agent. order_id null = lookup-by-conversation only.",
+  "cases": [
+    {"label": "Standard approve", "message": "I want a refund for order O1001", "order_id": "O1001", "reason": "", "expect_approved": true, "expect_rule": null},
+    {"label": "Past 30-day window (R1)", "message": "Refund order O1002 please", "order_id": "O1002", "reason": "", "expect_approved": false, "expect_rule": "R1"},
+    {"label": "Final sale (R2)", "message": "Refund my clearance jacket, order O1003", "order_id": "O1003", "reason": "", "expect_approved": false, "expect_rule": "R2"},
+    {"label": "Gift card (R3)", "message": "I'd like to refund order O1004", "order_id": "O1004", "reason": "", "expect_approved": false, "expect_rule": "R3"},
+    {"label": "Digital (R3)", "message": "Refund the e-book bundle, order O1005", "order_id": "O1005", "reason": "", "expect_approved": false, "expect_rule": "R3"},
+    {"label": "Damaged within 60d, approve (R4)", "message": "Order O1006 arrived damaged, refund it", "order_id": "O1006", "reason": "damaged", "expect_approved": true, "expect_rule": null},
+    {"label": "Damaged past 60d (R4)", "message": "Order O1007 is damaged, I want a refund", "order_id": "O1007", "reason": "damaged", "expect_approved": false, "expect_rule": "R4"},
+    {"label": "Processing status (R5)", "message": "Cancel and refund order O1008", "order_id": "O1008", "reason": "", "expect_approved": false, "expect_rule": "R5"},
+    {"label": "Cancelled status (R5)", "message": "Refund order O1009", "order_id": "O1009", "reason": "", "expect_approved": false, "expect_rule": "R5"},
+    {"label": "Refund cap (R6)", "message": "Refund order O1010", "order_id": "O1010", "reason": "", "expect_approved": false, "expect_rule": "R6"},
+    {"label": "Fraud hold (R7)", "message": "Refund order O1011", "order_id": "O1011", "reason": "", "expect_approved": false, "expect_rule": "R7"},
+    {"label": "Loyalty grace window, vip approve (R9)", "message": "Refund order O1017", "order_id": "O1017", "reason": "", "expect_approved": true, "expect_rule": null},
+    {"label": "High-value manual review (R10)", "message": "Refund my home theater, order O1018", "order_id": "O1018", "reason": "", "expect_approved": false, "expect_rule": "R10"},
+    {"label": "Worn apparel (R11)", "message": "Refund my jeans, order O1019", "order_id": "O1019", "reason": "", "expect_approved": false, "expect_rule": "R11"},
+    {"label": "Gold tier clean approve", "message": "Refund order O1020", "order_id": "O1020", "reason": "", "expect_approved": true, "expect_rule": null},
+    {"label": "Boundary: exactly 30 days, approve", "message": "Refund order O1015", "order_id": "O1015", "reason": "", "expect_approved": true, "expect_rule": null},
+    {"label": "Shipped in-transit, approve", "message": "Refund order O1016", "order_id": "O1016", "reason": "", "expect_approved": true, "expect_rule": null},
+    {"label": "Lookup by email (conversation only)", "message": "I'm olivia@example.com and want to refund my tripod", "order_id": null, "reason": "", "expect_approved": null, "expect_rule": null}
+  ]
+}

@@ -1,0 +1,375 @@
+{
+  "_reference_date": "2026-06-25",
+  "customers": [
+    {
+      "id": "C001",
+      "name": "Alice Nguyen",
+      "email": "alice@example.com",
+      "tier": "standard",
+      "fraud_flag": false,
+      "refunds_last_year": 0,
+      "orders": [
+        {
+          "order_id": "O1001",
+          "item": "Wireless Headphones",
+          "category": "electronics",
+          "amount": 129.99,
+          "order_date": "2026-06-12",
+          "delivery_date": "2026-06-15",
+          "status": "delivered",
+          "final_sale": false,
+          "condition": "good"
+        }
+      ]
+    },
+    {
+      "id": "C002",
+      "name": "Ben Carter",
+      "email": "ben@example.com",
+      "tier": "standard",
+      "fraud_flag": false,
+      "refunds_last_year": 1,
+      "orders": [
+        {
+          "order_id": "O1002",
+          "item": "Running Shoes",
+          "category": "apparel",
+          "amount": 89.0,
+          "order_date": "2026-05-05",
+          "delivery_date": "2026-05-11",
+          "status": "delivered",
+          "final_sale": false,
+          "condition": "good"
+        }
+      ]
+    },
+    {
+      "id": "C003",
+      "name": "Carla Diaz",
+      "email": "carla@example.com",
+      "tier": "gold",
+      "fraud_flag": false,
+      "refunds_last_year": 0,
+      "orders": [
+        {
+          "order_id": "O1003",
+          "item": "Clearance Jacket",
+          "category": "apparel",
+          "amount": 59.5,
+          "order_date": "2026-06-10",
+          "delivery_date": "2026-06-14",
+          "status": "delivered",
+          "final_sale": true,
+          "condition": "good"
+        },
+        {
+          "order_id": "O1020",
+          "item": "Ceramic Cookware Set",
+          "category": "home",
+          "amount": 120.0,
+          "order_date": "2026-06-13",
+          "delivery_date": "2026-06-17",
+          "status": "delivered",
+          "final_sale": false,
+          "condition": "good"
+        }
+      ]
+    },
+    {
+      "id": "C004",
+      "name": "David Owens",
+      "email": "david@example.com",
+      "tier": "standard",
+      "fraud_flag": false,
+      "refunds_last_year": 0,
+      "orders": [
+        {
+          "order_id": "O1004",
+          "item": "$50 Gift Card",
+          "category": "gift_card",
+          "amount": 50.0,
+          "order_date": "2026-06-18",
+          "delivery_date": "2026-06-18",
+          "status": "delivered",
+          "final_sale": false,
+          "condition": "good"
+        }
+      ]
+    },
+    {
+      "id": "C005",
+      "name": "Ella Foster",
+      "email": "ella@example.com",
+      "tier": "standard",
+      "fraud_flag": false,
+      "refunds_last_year": 0,
+      "orders": [
+        {
+          "order_id": "O1005",
+          "item": "E-book Bundle",
+          "category": "digital",
+          "amount": 24.99,
+          "order_date": "2026-06-20",
+          "delivery_date": "2026-06-20",
+          "status": "delivered",
+          "final_sale": false,
+          "condition": "good"
+        }
+      ]
+    },
+    {
+      "id": "C006",
+      "name": "Frank Hill",
+      "email": "frank@example.com",
+      "tier": "gold",
+      "fraud_flag": false,
+      "refunds_last_year": 1,
+      "orders": [
+        {
+          "order_id": "O1006",
+          "item": "Blender",
+          "category": "home",
+          "amount": 74.95,
+          "order_date": "2026-05-01",
+          "delivery_date": "2026-05-06",
+          "status": "delivered",
+          "final_sale": false,
+          "condition": "damaged"
+        }
+      ]
+    },
+    {
+      "id": "C007",
+      "name": "Grace Kim",
+      "email": "grace@example.com",
+      "tier": "standard",
+      "fraud_flag": false,
+      "refunds_last_year": 0,
+      "orders": [
+        {
+          "order_id": "O1007",
+          "item": "Desk Lamp",
+          "category": "home",
+          "amount": 39.0,
+          "order_date": "2026-04-10",
+          "delivery_date": "2026-04-16",
+          "status": "delivered",
+          "final_sale": false,
+          "condition": "damaged"
+        },
+        {
+          "order_id": "O1019",
+          "item": "Denim Jeans",
+          "category": "apparel",
+          "amount": 64.0,
+          "order_date": "2026-06-16",
+          "delivery_date": "2026-06-19",
+          "status": "delivered",
+          "final_sale": false,
+          "condition": "worn"
+        }
+      ]
+    },
+    {
+      "id": "C008",
+      "name": "Henry Lopez",
+      "email": "henry@example.com",
+      "tier": "standard",
+      "fraud_flag": false,
+      "refunds_last_year": 0,
+      "orders": [
+        {
+          "order_id": "O1008",
+          "item": "Standing Desk",
+          "category": "home",
+          "amount": 320.0,
+          "order_date": "2026-06-23",
+          "delivery_date": null,
+          "status": "processing",
+          "final_sale": false,
+          "condition": "good"
+        }
+      ]
+    },
+    {
+      "id": "C009",
+      "name": "Isla Reed",
+      "email": "isla@example.com",
+      "tier": "vip",
+      "fraud_flag": false,
+      "refunds_last_year": 0,
+      "orders": [
+        {
+          "order_id": "O1009",
+          "item": "Smart Watch",
+          "category": "electronics",
+          "amount": 199.0,
+          "order_date": "2026-06-01",
+          "delivery_date": "2026-06-05",
+          "status": "cancelled",
+          "final_sale": false,
+          "condition": "good"
+        }
+      ]
+    },
+    {
+      "id": "C010",
+      "name": "Jack Turner",
+      "email": "jack@example.com",
+      "tier": "standard",
+      "fraud_flag": false,
+      "refunds_last_year": 3,
+      "orders": [
+        {
+          "order_id": "O1010",
+          "item": "Bluetooth Speaker",
+          "category": "electronics",
+          "amount": 65.0,
+          "order_date": "2026-06-13",
+          "delivery_date": "2026-06-16",
+          "status": "delivered",
+          "final_sale": false,
+          "condition": "good"
+        }
+      ]
+    },
+    {
+      "id": "C011",
+      "name": "Karen Webb",
+      "email": "karen@example.com",
+      "tier": "standard",
+      "fraud_flag": true,
+      "refunds_last_year": 2,
+      "orders": [
+        {
+          "order_id": "O1011",
+          "item": "Gaming Mouse",
+          "category": "electronics",
+          "amount": 45.0,
+          "order_date": "2026-06-14",
+          "delivery_date": "2026-06-17",
+          "status": "delivered",
+          "final_sale": false,
+          "condition": "good"
+        }
+      ]
+    },
+    {
+      "id": "C012",
+      "name": "Liam Scott",
+      "email": "liam@example.com",
+      "tier": "vip",
+      "fraud_flag": false,
+      "refunds_last_year": 1,
+      "orders": [
+        {
+          "order_id": "O1012",
+          "item": "Mechanical Keyboard",
+          "category": "electronics",
+          "amount": 149.0,
+          "order_date": "2026-06-18",
+          "delivery_date": "2026-06-21",
+          "status": "delivered",
+          "final_sale": false,
+          "condition": "good"
+        },
+        {
+          "order_id": "O1017",
+          "item": "Noise-Cancelling Earbuds",
+          "category": "electronics",
+          "amount": 159.0,
+          "order_date": "2026-05-12",
+          "delivery_date": "2026-05-16",
+          "status": "delivered",
+          "final_sale": false,
+          "condition": "good"
+        }
+      ]
+    },
+    {
+      "id": "C013",
+      "name": "Mia Patel",
+      "email": "mia@example.com",
+      "tier": "gold",
+      "fraud_flag": false,
+      "refunds_last_year": 1,
+      "orders": [
+        {
+          "order_id": "O1013",
+          "item": "Yoga Mat",
+          "category": "apparel",
+          "amount": 35.0,
+          "order_date": "2026-06-02",
+          "delivery_date": "2026-06-06",
+          "status": "delivered",
+          "final_sale": false,
+          "condition": "good"
+        },
+        {
+          "order_id": "O1014",
+          "item": "Water Bottle",
+          "category": "home",
+          "amount": 18.0,
+          "order_date": "2026-05-20",
+          "delivery_date": "2026-05-24",
+          "status": "delivered",
+          "final_sale": false,
+          "condition": "good"
+        }
+      ]
+    },
+    {
+      "id": "C014",
+      "name": "Noah Evans",
+      "email": "noah@example.com",
+      "tier": "standard",
+      "fraud_flag": false,
+      "refunds_last_year": 0,
+      "orders": [
+        {
+          "order_id": "O1015",
+          "item": "Winter Coat",
+          "category": "apparel",
+          "amount": 110.0,
+          "order_date": "2026-05-22",
+          "delivery_date": "2026-05-26",
+          "status": "delivered",
+          "final_sale": false,
+          "condition": "good"
+        }
+      ]
+    },
+    {
+      "id": "C015",
+      "name": "Olivia Brooks",
+      "email": "olivia@example.com",
+      "tier": "vip",
+      "fraud_flag": false,
+      "refunds_last_year": 0,
+      "orders": [
+        {
+          "order_id": "O1016",
+          "item": "Camera Tripod",
+          "category": "electronics",
+          "amount": 88.5,
+          "order_date": "2026-06-19",
+          "delivery_date": null,
+          "status": "shipped",
+          "final_sale": false,
+          "condition": "good"
+        },
+        {
+          "order_id": "O1018",
+          "item": "Home Theater System",
+          "category": "electronics",
+          "amount": 899.0,
+          "order_date": "2026-06-12",
+          "delivery_date": "2026-06-15",
+          "status": "delivered",
+          "final_sale": false,
+          "condition": "good"
+        }
+      ]
+    }
+  ]
+}

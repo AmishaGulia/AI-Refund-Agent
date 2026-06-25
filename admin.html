@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Acme Refund Agent · Admin</title>
+<style>
+  :root {
+    --bg: #0d1117; --panel: #161b22; --panel2: #1c2330;
+    --border: #2a3140; --text: #e6edf3; --muted: #8b949e; --accent: #4493f8;
+    --green: #3fb950; --red: #f85149; --amber: #d29922; --purple: #bc8cff;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg); color: var(--text); height: 100vh; overflow: hidden; }
+  header { display: flex; align-items: center; gap: 12px; padding: 12px 20px;
+    border-bottom: 1px solid var(--border); background: var(--panel); }
+  header h1 { font-size: 16px; margin: 0; font-weight: 600; }
+  header .sub { color: var(--muted); font-size: 13px; }
+  header a { color: var(--accent); text-decoration: none; font-size: 13px; margin-left: auto; }
+  header a:hover { text-decoration: underline; }
+  .wrap { height: calc(100vh - 53px); display: flex; flex-direction: column; }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; padding: 16px 24px;
+    border-bottom: 1px solid var(--border); }
+  .kpi { background: var(--panel2); border: 1px solid var(--border); border-radius: 10px;
+    padding: 16px; text-align: center; }
+  .kpi .num { font-size: 34px; font-weight: 800; line-height: 1; }
+  .kpi .lbl { font-size: 11px; text-transform: uppercase; letter-spacing: .6px; color: var(--muted); margin-top: 6px; }
+  .kpi.approved .num { color: var(--green); }
+  .kpi.denied .num { color: var(--red); }
+  .kpi.manual .num { color: var(--amber); }
+  .kpi.total .num { color: var(--text); }
+  .col-head { padding: 10px 24px; font-size: 13px; font-weight: 600; color: var(--muted);
+    border-bottom: 1px solid var(--border); }
+  .logs { flex: 1; overflow-y: auto; padding: 8px 0; font-family: "SF Mono", Menlo, monospace; font-size: 13px; }
+  .log { padding: 7px 24px; border-bottom: 1px solid #1b2230; display: flex; gap: 12px; align-items: baseline; }
+  .log .tag { flex-shrink: 0; width: 84px; font-weight: 600; text-transform: uppercase; font-size: 10px; letter-spacing: .5px; }
+  .log .body { color: var(--text); word-break: break-word; }
+  .log .body .name { color: var(--accent); }
+  .log .body .det { color: var(--muted); }
+  .tag.tool, .tag.call { color: var(--accent); }
+  .tag.policy { color: var(--purple); }
+  .tag.action { color: var(--green); }
+  .tag.assistant { color: var(--text); }
+  .tag.guard, .tag.error { color: var(--red); }
+  .tag.info, .tag.llm { color: var(--amber); }
+  .verdict { margin: 8px 24px; padding: 9px 14px; border-radius: 8px; font-size: 13px; font-family: "SF Mono", Menlo, monospace; }
+  .verdict.approved { background: rgba(63,185,80,.12); border: 1px solid var(--green); color: var(--green); }
+  .verdict.denied { background: rgba(248,81,73,.12); border: 1px solid var(--red); color: var(--red); }
+  .verdict .risk { font-weight: 700; }
+  .risk.low { color: var(--green); } .risk.medium { color: var(--amber); } .risk.high { color: var(--red); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Acme Refund Agent · Admin</h1>
+  <span class="sub">Live agent reasoning trace + decision KPIs</span>
+  <a href="/">← Back to chat</a>
+</header>
+<div class="wrap">
+  <div class="kpis">
+    <div class="kpi total"><div class="num" id="kpi-total">0</div><div class="lbl">Total decisions</div></div>
+    <div class="kpi approved"><div class="num" id="kpi-approved">0</div><div class="lbl">Approved</div></div>
+    <div class="kpi denied"><div class="num" id="kpi-denied">0</div><div class="lbl">Denied</div></div>
+    <div class="kpi manual"><div class="num" id="kpi-manual">0</div><div class="lbl">Manual review</div></div>
+  </div>
+  <div class="col-head">🧠 Reasoning trace (live)</div>
+  <div id="logs" class="logs"></div>
+</div>
+<script>
+const API = location.origin;
+const logsEl = document.getElementById("logs");
+function escapeHtml(s){return String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));}
+
+function addLog(ev) {
+  if (ev.kind === "policy" && ev.name === "check_policy") {
+    const v = document.createElement("div");
+    const ok = ev.detail.approved;
+    v.className = "verdict " + (ok ? "approved" : "denied");
+    const rules = (ev.detail.rules && ev.detail.rules.length) ? " · rules: " + ev.detail.rules.join(", ") : "";
+    const risk = ev.detail.risk != null
+      ? ` · <span class="risk ${ev.detail.risk_band}">risk ${ev.detail.risk} (${ev.detail.risk_band})</span>` : "";
+    v.innerHTML = (ok ? "✓ POLICY PASS · " : "✗ POLICY DENY · ")
+      + escapeHtml(ev.detail.order_id) + escapeHtml(rules) + risk;
+    logsEl.appendChild(v); logsEl.scrollTop = logsEl.scrollHeight; return;
+  }
+  const row = document.createElement("div");
+  row.className = "log";
+  const det = Object.keys(ev.detail).length ? JSON.stringify(ev.detail) : "";
+  row.innerHTML = `<span class="tag ${ev.kind}">${escapeHtml(ev.kind)}</span>`
+    + `<span class="body"><span class="name">${escapeHtml(ev.name)}</span> <span class="det">${escapeHtml(det)}</span></span>`;
+  logsEl.appendChild(row); logsEl.scrollTop = logsEl.scrollHeight;
+}
+
+function renderStats(s) {
+  document.getElementById("kpi-total").textContent = s.total;
+  document.getElementById("kpi-approved").textContent = s.approved;
+  document.getElementById("kpi-denied").textContent = s.denied;
+  document.getElementById("kpi-manual").textContent = s.manual_review;
+}
+function refreshStats() { fetch(API + "/api/stats").then(r => r.json()).then(renderStats).catch(() => {}); }
+
+function connectWs() {
+  const proto = location.protocol === "https:" ? "wss" : "ws";
+  const ws = new WebSocket(`${proto}://${location.host}/ws/logs`);
+  ws.onmessage = e => { const ev = JSON.parse(e.data); addLog(ev); if (ev.kind === "action") refreshStats(); };
+  ws.onclose = () => setTimeout(connectWs, 1500);
+}
+connectWs();
+refreshStats();
+</script>
+</body>
+</html>
